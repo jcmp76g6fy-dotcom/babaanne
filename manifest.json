@@ -1,6 +1,7 @@
 {
- "name": "Babaanne Uyanmasın",
- "short_name": "Babaanne",
+ "name": "Stories of the Grands",
+ "short_name": "The Grands",
+ "description": "Büyüklerin Hikâyeleri: anlatanı seç, hikâyenin içine gir.",
  "lang": "tr",
  "start_url": "./",
  "scope": "./",
