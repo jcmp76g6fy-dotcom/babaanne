@@ -1,5 +1,5 @@
-// oyunu cihazda saklar, internetsiz açar
-const V='babaanne-33aa36aac0';
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(['./','manifest.json','simge-192.png','simge-512.png'].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+// oyunu cihazda saklar, internetsiz açar. Veri paketleri eski sürümle aynıysa yeniden indirilmez
+const V='babaanne-977c96fbca',B=["harita1.bin?v=5a58f44107", "harita2.bin?v=221decd733", "harita2b.bin?v=4d46c49018"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(async c=>{await c.addAll(['./','manifest.json','simge-192.png','simge-512.png'].map(u=>new Request(u,{cache:'reload'})));await Promise.allSettled(B.map(async u=>{const o=await caches.match(u);if(o)await c.put(u,o)}))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('babaanne-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;const s=e.request.mode==='navigate'||u.pathname.endsWith('/index.html')?'./':e.request;e.respondWith(caches.open(V).then(c=>c.match(s)).then(r=>r||fetch(e.request)))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;const s=e.request.mode==='navigate'||u.pathname.endsWith('/index.html')?'./':e.request;/* harita paketi ilk açılışta indirilir ve saklanır */e.respondWith(caches.open(V).then(async c=>{const r=await c.match(s);if(r)return r;const y=await fetch(e.request);if(y.ok&&u.pathname.endsWith('.bin'))e.waitUntil(c.put(e.request,y.clone()).catch(()=>{}));return y}))});
