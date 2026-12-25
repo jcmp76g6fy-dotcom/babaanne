@@ -9,8 +9,8 @@
   "fullscreen",
   "standalone"
  ],
- "background_color": "#120c0a",
- "theme_color": "#0b0807",
+ "background_color": "#07090b",
+ "theme_color": "#07090b",
  "icons": [
   {
    "src": "simge-192.png",
